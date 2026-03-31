@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Repositorio de Español</title>
+
+<style>
+body{
+  font-family: 'Segoe UI', sans-serif;
+  margin:0;
+  background: #f4f6f9;
+}
+
+/* HEADER */
+header{
+  background: linear-gradient(135deg,#6a1b9a,#8e24aa);
+  color:white;
+  text-align:center;
+  padding:30px;
+}
+
+/* NAV */
+nav{
+  background:#4a148c;
+  display:flex;
+  justify-content:center;
+  flex-wrap:wrap;
+}
+nav a{
+  color:white;
+  padding:15px;
+  text-decoration:none;
+}
+nav a:hover{
+  background:#7b1fa2;
+}
+
+/* BUSCADOR */
+.search{
+  text-align:center;
+  margin:20px;
+}
+input{
+  padding:10px;
+  width:60%;
+  border-radius:20px;
+  border:1px solid #ccc;
+}
+
+/* CARDS */
+.container{
+  display:flex;
+  flex-wrap:wrap;
+  justify-content:center;
+}
+
+.card{
+  background:white;
+  width:250px;
+  margin:15px;
+  padding:20px;
+  border-radius:15px;
+  box-shadow:0 4px 10px rgba(0,0,0,0.1);
+  transition:0.3s;
+}
+.card:hover{
+  transform:scale(1.05);
+}
+
+button{
+  background:#6a1b9a;
+  color:white;
+  border:none;
+  padding:10px;
+  border-radius:10px;
+  cursor:pointer;
+}
+button:hover{
+  background:#8e24aa;
+}
+
+/* FOOTER */
+footer{
+  text-align:center;
+  padding:15px;
+  background:#4a148c;
+  color:white;
+  margin-top:20px;
+}
+</style>
+
+</head>
+
+<body>
+
+<header>
+  <h1> Repositorio de Español</h1>
+  <p>Aprende, comparte y mejora tus habilidades</p>
+</header>
+
+<nav>
+  <a href="#">Inicio</a>
+  <a href="#">Lectura</a>
+  <a href="#">Gramática</a>
+  <a href="#">Escritura</a>
+</nav>
+
+<div class="search">
+  <input type="text" id="buscador" placeholder="Buscar recursos..." onkeyup="buscar()">
+</div>
+
+<section class="container" id="contenedor">
+
+  <div class="card">
+    <h2> Lectura</h2>
+    <p>Cuentos y comprensión lectora</p>
+    <button>Ver más</button>
+  </div>
+
+  <div class="card">
+    <h2> Escritura</h2>
+    <p>Guías para redactar mejor</p>
+    <button>Ver más</button>
+  </div>
+
+  <div class="card">
+    <h2> Gramática</h2>
+    <p>Ortografía y reglas</p>
+    <button>Ver más</button>
+  </div>
+
+</section>
+
+<footer>
+  <p>Proyecto educativo - Repositorio de Español</p>
+</footer>
+
+<script>
+function buscar(){
+  let input = document.getElementById("buscador").value.toLowerCase();
+  let cards = document.getElementsByClassName("card");
+
+  for(let i=0;i<cards.length;i++){
+    let texto = cards[i].innerText.toLowerCase();
+    if(texto.includes(input)){
+      cards[i].style.display="block";
+    }else{
+      cards[i].style.display="none";
+    }
+  }
+}
+</script>
+
+</body>
+</html>
